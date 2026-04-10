@@ -16,7 +16,7 @@ const ProductSearch = () => {
       try {
         // CORRECTED URL: 127.0.0.1:8000 with proper search query param
         const response = await axios.get(
-          `http://127.0.0.1:8000/api/search/?=${searchTerm}`,
+          `https://lakshu.pythonanywhere.com/api/search/?=${searchTerm}`,
         );
 
         setProducts(response.data);

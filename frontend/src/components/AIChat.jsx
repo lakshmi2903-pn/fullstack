@@ -10,7 +10,8 @@ const AIChat = () => {
   useEffect(() => {
     // IMPORTANT: Path must use hyphens '-' and match urls.py exactly
     axios
-      .get("http://127.0.0")
+      .get("https://pythonanywhere.com")
+
       .then((res) => setChatLog(res.data))
       .catch((err) => console.error("Error loading chat history:", err));
   }, []);
@@ -26,9 +27,12 @@ const AIChat = () => {
 
     try {
       // IMPORTANT: Full URL with /api/chat/
-      const res = await axios.post("http://127.0.0.1:8000/api/chat/", {
-        message,
-      });
+      const res = await axios.post(
+        "https://lakshu.pythonanywhere.com/api/chat/",
+        {
+          message,
+        },
+      );
 
       // Update UI with both User and AI response
       setChatLog([...chatLog, { user: message, ai: res.data.response }]);
