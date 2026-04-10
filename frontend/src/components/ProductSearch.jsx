@@ -8,15 +8,17 @@ const ProductSearch = () => {
 
   useEffect(() => {
     const fetchProducts = async () => {
+      // If search bar is empty, clear the product list
       if (!searchTerm.trim()) {
         setProducts([]);
         return;
       }
+
       setLoading(true);
       try {
-        // CORRECTED URL: 127.0.0.1:8000 with proper search query param
+        // CORRECTED URL: Combines your lakshu domain with the search parameter
         const response = await axios.get(
-          `https://pythonanywhere.com/api/search/?=${searchTerm}`,
+          `https://pythonanywhere.com{searchTerm}`,
         );
 
         setProducts(response.data);
@@ -26,7 +28,7 @@ const ProductSearch = () => {
       setLoading(false);
     };
 
-    // Optimization: Debounce prevents API calls on every single keystroke
+    // Optimization: Wait 300ms after user stops typing before calling API
     const delayDebounceFn = setTimeout(() => {
       fetchProducts();
     }, 300);
@@ -36,9 +38,13 @@ const ProductSearch = () => {
 
   return (
     <div style={{ padding: "20px", maxWidth: "800px", margin: "auto" }}>
-      <h2 className="text-center">Project 3: E-Commerce Search</h2>
+      <h2 className="text-center" style={{ marginBottom: "20px" }}>
+        Project 3: E-Commerce Search
+      </h2>
+
       <input
         type="text"
+        value={searchTerm}
         placeholder="Search for products (e.g., 'Laptop')..."
         className="form-control mb-4"
         style={{
@@ -47,23 +53,24 @@ const ProductSearch = () => {
           fontSize: "16px",
           borderRadius: "8px",
           border: "1px solid #ccc",
+          boxSizing: "border-box",
         }}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
 
-      {loading && <p>Searching...</p>}
+      {loading && <p style={{ textAlign: "center" }}>Searching...</p>}
 
       <div
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
           gap: "20px",
+          marginTop: "20px",
         }}
       >
         {products.length > 0
           ? products.map((product) => (
               <div key={product.id} style={cardStyle}>
-                {/* IMAGE DISPLAY */}
                 {product.image ? (
                   <img
                     src={product.image}
@@ -74,7 +81,14 @@ const ProductSearch = () => {
                   <div style={noImgStyle}>No Image Available</div>
                 )}
                 <h5 style={{ margin: "10px 0" }}>{product.name}</h5>
-                <p style={{ color: "#666", fontSize: "14px" }}>
+                <p
+                  style={{
+                    color: "#666",
+                    fontSize: "14px",
+                    height: "40px",
+                    overflow: "hidden",
+                  }}
+                >
                   {product.description}
                 </p>
                 <strong style={{ color: "#007bff", fontSize: "18px" }}>
@@ -83,13 +97,17 @@ const ProductSearch = () => {
               </div>
             ))
           : !loading &&
-            searchTerm && <p>No products found matching "{searchTerm}".</p>}
+            searchTerm && (
+              <p style={{ textAlign: "center", gridColumn: "1 / -1" }}>
+                No products found matching "{searchTerm}".
+              </p>
+            )}
       </div>
     </div>
   );
 };
 
-// Simple Styles
+// Styling
 const cardStyle = {
   border: "1px solid #ddd",
   padding: "15px",
@@ -98,12 +116,14 @@ const cardStyle = {
   background: "#fff",
   boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
 };
+
 const imgStyle = {
   width: "100%",
   height: "150px",
   objectFit: "cover",
   borderRadius: "5px",
 };
+
 const noImgStyle = {
   height: "150px",
   background: "#eee",
