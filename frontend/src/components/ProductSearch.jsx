@@ -18,7 +18,7 @@ const ProductSearch = () => {
       try {
         // CORRECTED URL: Combines your lakshu domain with the search parameter
         const response = await axios.get(
-          `https://pythonanywhere.com{searchTerm}`,
+          `https://lakshu.pythonanywhere.com/api/search/?search=${searchTerm}`,
         );
 
         setProducts(response.data);
